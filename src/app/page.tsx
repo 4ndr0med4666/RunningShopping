@@ -41,10 +41,10 @@ export default function Home() {
           {/* Logo */}
           <Link href="/" style={{ display: "flex", alignItems: "center" }}>
             <Image
-              src="/logo.png"
+              src="/LogoSinFondo.png"
               alt="Running Shopping"
-              width={160}
-              height={64}
+              width={200}
+              height={74}
               style={{ objectFit: "contain", objectPosition: "left" }}
               priority
             />

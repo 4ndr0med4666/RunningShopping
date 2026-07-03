@@ -4,6 +4,7 @@ import { useState } from "react";
 import Image from "next/image";
 import { Heart, ShoppingCart, Menu, X } from "lucide-react";
 import Link from "next/link";
+import MapSection from "./Components/MapSection (2)";
 
 const BRANDS = [
   "L'Oréal Professionnel", "Moroccanoil", "Alfaparf Milano",
@@ -55,7 +56,7 @@ export default function Home() {
   {/* Centro: logo */}
   <Link href="/" className="navbar-logo">
     <Image
-      src="/logo.png"
+      src="/LogoSinFondo.png"
       alt="Running Shopping"
       width={160}
       height={64}

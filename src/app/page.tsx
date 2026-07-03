@@ -1,7 +1,8 @@
 "use client";
 
+import { useState } from "react";
 import Image from "next/image";
-import { Search, User, Heart, ShoppingCart } from "lucide-react";
+import { Heart, ShoppingCart, Menu, X } from "lucide-react";
 import Link from "next/link";
 
 const BRANDS = [
@@ -25,6 +26,7 @@ const PRODUCTS = [
 ];
 
 export default function Home() {
+  const [menuOpen, setMenuOpen] = useState(false);
   return (
     <div className="stage">
       {/* Abstract background blobs */}
@@ -36,59 +38,72 @@ export default function Home() {
       {/* ══ CENTRAL PANEL ══ */}
       <div className="panel">
 
-        {/* ── NAVBAR ── */}
-        <nav className="navbar">
-          {/* Logo */}
-          <Link href="/" style={{ display: "flex", alignItems: "center" }}>
-            <Image
-              src="/LogoSinFondo.png"
-              alt="Running Shopping"
-              width={200}
-              height={74}
-              style={{ objectFit: "contain", objectPosition: "left" }}
-              priority
-            />
-          </Link>
+{/* ── NAVBAR ── */}
+<nav className="navbar">
 
-          {/* Links */}
-          <div className="navbar-links">
-            <a href="#" className="active">Home</a>
-            <a href="#">Catálogo</a>
-            <a href="#">Marcas</a>
-            <a href="#">Novedades</a>
-            <a href="#">Ofertas</a>
-          </div>
+  {/* Izquierda: iconos */}
+  <div className="navbar-left">
+    <button className="icon-btn" aria-label="Favoritos">
+      <Heart size={18} strokeWidth={1.5} />
+    </button>
+    <button className="icon-btn cart" aria-label="Carrito">
+      <ShoppingCart size={18} strokeWidth={1.5} />
+      <span className="cart-badge">0</span>
+    </button>
+  </div>
 
-          {/* Search + Icons */}
-          <div className="navbar-right">
-            <div className="search-box">
-              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
-              <input type="text" placeholder="Buscar productos..." />
-            </div>
-            <button className="icon-btn" aria-label="Mi cuenta"><User size={18} strokeWidth={1.5} /></button>
-            <button className="icon-btn" aria-label="Favoritos"><Heart size={18} strokeWidth={1.5} /></button>
-            <button className="icon-btn cart" aria-label="Carrito">
-              <ShoppingCart size={18} strokeWidth={1.5} />
-              <span className="cart-badge">0</span>
-            </button>
-          </div>
-        </nav>
+  {/* Centro: logo */}
+  <Link href="/" className="navbar-logo">
+    <Image
+      src="/logo.png"
+      alt="Running Shopping"
+      width={160}
+      height={64}
+      style={{ objectFit: "contain" }}
+      priority
+    />
+  </Link>
+
+  {/* Derecha: hamburguesa */}
+  <div className="navbar-right">
+    <button
+      className="icon-btn hamburger"
+      aria-label="Abrir menú"
+      onClick={() => setMenuOpen(true)}
+    >
+      <Menu size={22} strokeWidth={1.8} />
+    </button>
+  </div>
+
+</nav>
+
+{/* ── SIDEBAR MENÚ ── */}
+<div className={`sidebar-overlay ${menuOpen ? "open" : ""}`} onClick={() => setMenuOpen(false)} />
+<aside className={`sidebar ${menuOpen ? "open" : ""}`}>
+  <button className="sidebar-close" onClick={() => setMenuOpen(false)} aria-label="Cerrar menú">
+    <X size={22} strokeWidth={1.8} />
+  </button>
+  <nav className="sidebar-links">
+    <a href="#" onClick={() => setMenuOpen(false)}>Home</a>
+    <a href="#" onClick={() => setMenuOpen(false)}>Catálogo</a>
+    <a href="#" onClick={() => setMenuOpen(false)}>Marcas</a>
+    <a href="#" onClick={() => setMenuOpen(false)}>Novedades</a>
+    <a href="#" onClick={() => setMenuOpen(false)}>Ofertas</a>
+  </nav>
+</aside>
 
         {/* ── HERO BANNER ── */}
         <div className="hero-banner">
           <Image src="/hero_banner.png" alt="Premium Beauty Products" fill style={{ objectFit: "cover" }} priority />
           <div className="hero-banner-overlay" />
           <div className="hero-banner-copy">
-            <p className="hero-eyebrow">Distribuidora de productos premium</p>
+            <p className="hero-eyebrow">Distribuidora de belleza</p>
             <h1 className="hero-title">Tu belleza,<br />bien asesorada.</h1>
             <p className="hero-desc">
-              Descubre nuestra colección curada de productos profesionales de skincare,
-              maquillaje y cuidado capilar de marcas reconocidas mundialmente.
+              Encuentra productos profesionales de maquillaje y cuidado capilar 
+              de marcas reconocidas mundialmente.
+
             </p>
-            <button className="hero-cta">
-              SHOP PREMIUM BEAUTY
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
-            </button>
           </div>
         </div>
 

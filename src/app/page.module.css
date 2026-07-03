@@ -1,0 +1,279 @@
+.container {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 80px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 5%;
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  z-index: 1000;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.logo {
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: var(--color-4);
+  text-transform: uppercase;
+}
+
+.navLinks {
+  display: flex;
+  gap: 2rem;
+}
+
+.navLink {
+  font-size: 0.9rem;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  transition: color 0.3s ease;
+  color: var(--color-4);
+}
+
+.navLink:hover {
+  color: var(--color-5);
+}
+
+.navIcons {
+  display: flex;
+  gap: 1.5rem;
+  font-size: 1.2rem;
+  color: var(--color-4);
+}
+.navIcons button {
+  color: var(--color-4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: color 0.3s ease;
+}
+.navIcons button:hover {
+  color: var(--color-5);
+}
+
+/* Hero Section */
+.hero {
+  position: relative;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-image: url('https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?q=80&w=2070&auto=format&fit=crop');
+  background-size: cover;
+  background-position: center;
+}
+
+.heroOverlay {
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: linear-gradient(to bottom, rgba(207, 231, 255, 0.4), rgba(156, 203, 255, 0.6));
+}
+
+.heroContent {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  color: var(--color-4);
+  max-width: 800px;
+  padding: 0 20px;
+}
+
+.heroTitle {
+  font-size: 4.5rem;
+  font-weight: 300;
+  line-height: 1.1;
+  margin-bottom: 1.5rem;
+}
+
+.heroSubtitle {
+  font-size: 1.2rem;
+  font-weight: 400;
+  margin-bottom: 2rem;
+  color: var(--color-4);
+}
+
+.ctaButton {
+  padding: 15px 40px;
+  background-color: var(--color-5);
+  color: var(--color-text-light);
+  font-size: 1rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  border-radius: 30px;
+  transition: transform 0.3s ease, background-color 0.3s ease;
+}
+
+.ctaButton:hover {
+  transform: translateY(-2px);
+  background-color: var(--color-4);
+}
+
+/* 3D Scroll Zoom Section */
+.scrollZoomContainer {
+  height: 300vh; /* creates scrolling room */
+  position: relative;
+  background-color: var(--color-1);
+}
+
+.stickySection {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  perspective: 1000px;
+}
+
+.zoomImageWrapper {
+  width: 40vw;
+  height: 50vh;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 30px 60px rgba(59, 58, 90, 0.3);
+  position: relative;
+  will-change: transform;
+}
+
+.zoomImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.zoomOverlayText {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: white;
+  font-size: 3rem;
+  font-weight: 700;
+  text-align: center;
+  text-shadow: 0 4px 15px rgba(59, 58, 90, 0.5);
+  width: 100%;
+}
+
+/* Collections Section */
+.collectionsSection {
+  padding: 100px 5%;
+  background-color: var(--color-bg-light);
+  text-align: center;
+}
+
+.sectionTitle {
+  font-size: 2.5rem;
+  font-weight: 300;
+  color: var(--color-4);
+  margin-bottom: 3rem;
+}
+
+.collectionsGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.collectionCard {
+  position: relative;
+  border-radius: 20px;
+  overflow: hidden;
+  aspect-ratio: 3/4;
+  cursor: pointer;
+  box-shadow: 0 10px 20px rgba(59, 58, 90, 0.1);
+}
+
+.collectionImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.collectionCard:hover .collectionImage {
+  transform: scale(1.1);
+}
+
+.collectionName {
+  position: absolute;
+  bottom: 20px;
+  left: 0;
+  right: 0;
+  text-align: center;
+  color: white;
+  font-weight: 600;
+  font-size: 1.1rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  text-shadow: 0 2px 5px rgba(59, 58, 90, 0.8);
+}
+
+/* Split Section */
+.splitSection {
+  display: flex;
+  min-height: 80vh;
+}
+
+.splitImage {
+  flex: 1;
+  background-image: url('https://images.unsplash.com/photo-1526506466336-d47f9fbfb6b3?q=80&w=2069&auto=format&fit=crop');
+  background-size: cover;
+  background-position: center;
+}
+
+.splitContent {
+  flex: 1;
+  background-color: var(--color-3); 
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 5%;
+  text-align: center;
+  color: var(--color-4);
+}
+
+.splitContent h2 {
+  font-size: 3.5rem;
+  font-weight: 300;
+  margin-bottom: 1rem;
+  line-height: 1.2;
+}
+
+.splitContent p {
+  font-size: 1.2rem;
+  font-style: italic;
+  margin-bottom: 2.5rem;
+  opacity: 0.8;
+}
+
+@media (max-width: 768px) {
+  .collectionsGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .splitSection {
+    flex-direction: column;
+  }
+  .splitImage {
+    min-height: 400px;
+  }
+  .zoomImageWrapper {
+    width: 80vw;
+  }
+}

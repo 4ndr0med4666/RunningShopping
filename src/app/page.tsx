@@ -79,8 +79,8 @@ export default function Home() {
           <Image src="/hero_banner.png" alt="Premium Beauty Products" fill style={{ objectFit: "cover" }} priority />
           <div className="hero-banner-overlay" />
           <div className="hero-banner-copy">
-            <p className="hero-eyebrow">Distribuidora Profesional</p>
-            <h1 className="hero-title">EXPERIENCE<br />PREMIUM BEAUTY</h1>
+            <p className="hero-eyebrow">Distribuidora de productos premium</p>
+            <h1 className="hero-title">Tu belleza,<br />bien asesorada.</h1>
             <p className="hero-desc">
               Descubre nuestra colección curada de productos profesionales de skincare,
               maquillaje y cuidado capilar de marcas reconocidas mundialmente.
